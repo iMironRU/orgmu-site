@@ -1352,6 +1352,13 @@
     "at": "2026-07-22",
     "html": true
   },
+  "0dab0a9897bb": {
+    "src": "<p><span style=\"font-family: Arial, 'sans-serif';\">В конце ноября прошел XVIII Международный симпозиум по спортивной медицине и реабилитологии <span style=\"color: #333333; background: white;\">на площадке Конгресс-центра Сеченовского Университета в Москве</span>. <span style=\"color: #333333; background: white;\">В нем приняли участие ведущие спортивные врачи, реабилитологи, ученые, специалисты из России и зарубежных стран (Германия, Казахстан, Италия). В числе докладчиков - члены РАН и РАЕН, представители крупных спортивных клубов и клиник.</span></span></p>\r\n<p><strong><span style=\"font-family: Arial, 'sans-serif'; color: #222222; font-weight: normal;\">В число основных тем мероприятия в этом году вошли</span></strong><span style=\"font-family: Arial, 'sans-serif'; color: #222222;\">паралимпийский спорт, адаптивный спорт для людей с ампутированными конечностями, спортивная кардиология и функциональная диагностика, управление митохондриальным здоровьем и метаболическими процессами, нефрология, искусственный интеллект и цифровые технологии.</span></p>\r\n<p><span style=\"font-family: Arial, 'sans-serif';\">В рамках симпозиума <span style=\"background: white;\">ассистент кафедры пропедевтики внутренних болезней</span> ОрГМУ Сергей Подлужный представил доклад «Оценка функционального состояния скелетных мышц методом поверхностной электромиографии». <span style=\"background: white;\">Выступление было посвящено текущим результатам и наработкам университета в области исследования нижних конечностей спортсменов методом поверхностной электромиографии.</span></span></p>\r\n<p><span style=\"font-family: Arial, 'sans-serif';\">Фото: sportmed-sechenov</span></p>",
+    "text": "<p><span style=\"font-family: Arial, 'sans-serif';\">At the end of November, the XVIII International Symposium on Sports Medicine and Rehabilitation was held <span style=\"color: #333333; background: white;\">at the Sechenov University Congress Center in Moscow</span>. <span style=\"color: #333333; background: white;\">It was attended by leading sports doctors, rehabilitologists, scientists, specialists from Russia and foreign countries (Germany, Kazakhstan, Italy). Among the speakers are members of the Russian Academy of Sciences and the Russian Academy of Natural Sciences, representatives of major sports clubs and clinics.</span></span></p>\r\n<p><strong><span style=\"font-family: Arial, 'sans-serif'; color: #222222; font-weight: normal;\">The main topics of this year's event included</span></strong><span style=\"font-family: Arial, 'sans-serif'; color: #222222;\"> Paralympic sports, adaptive sports for amputees, sports cardiology and functional diagnostics, management of mitochondrial health and metabolic processes, nephrology, artificial intelligence and digital technologies.</span></p>\r\n<p><span style=\"font-family: Arial, 'sans-serif';\">As part of the symposium, Sergey Podluzhny, an <span style=\"background: white;\">assistant at the Department of Propaedeutics of Internal Diseases</span> at OrGMU, presented a report on \"Assessment of the functional state of skeletal muscles by surface electromyography.\" The <span style=\"background: white;\">presentation was devoted to the current results and achievements of the university in the field of research of the lower extremities of athletes by the method of surface electromyography.</span></span></p>\r\n<p><span style=\"font-family: Arial, 'sans-serif';\">Photo: sportmed-sechenov</span></p>",
+    "status": "machine",
+    "at": "2026-12-03",
+    "html": true
+  },
   "0db49b55557f": {
     "src": "Параметр",
     "text": "Parameter",
@@ -10865,6 +10872,12 @@
     "status": "machine",
     "at": "2026-07-23"
   },
+  "75d2d4a4a730": {
+    "src": "В конце ноября прошел XVIII Международный симпозиум по спортивной медицине и реабилитологии на площадке Конгресс-центра Сеченовского Университета в Москве . В нем приняли участие ведущие спортивные врачи, реабилитологи…",
+    "text": "At the end of November, the XVIII International Symposium on Sports Medicine and Rehabilitation was held at the Sechenov University Congress Center in Moscow. It was attended by leading sports doctors, rehabilitologists…",
+    "status": "machine",
+    "at": "2026-12-03"
+  },
   "75dddd41edfe": {
     "src": "Клиническая практика на должностях среднего медицинского персонала (производственная)",
     "text": "Clinical practice in the positions of secondary medical personnel (production)",
@@ -18938,6 +18951,12 @@
     "text": "Department, phone, mail…",
     "status": "machine",
     "at": "2026-07-23"
+  },
+  "c9b4999672a3": {
+    "src": "Ассистент кафедры пропедевтики внутренних болезней ОрГМУ принял участие в международном симпозиуме по спортивной медицине и реабилитологии",
+    "text": "The assistant of the Department of Propaedeutics of Internal Diseases of OrGMU participated in the international symposium on sports medicine and rehabilitation",
+    "status": "machine",
+    "at": "2026-12-03"
   },
   "c9b57d2a1b5b": {
     "src": "В ОрГМУ обсудили актуальные вопросы офтальмологии",
