@@ -2037,6 +2037,13 @@
     "status": "machine",
     "at": "2026-07-23"
   },
+  "1569a4c974fc": {
+    "src": "Финальные испытания для студентов 5-го курса педиатрического факультета прошли на базе научно-образовательного центра университета. Организатором олимпиады выступила кафедры педиатрии. Мероприятие собрало лучших студентов, прошедших предварительный отбор. Участники были разделены на три команды. Они проявили себя в творческих конкурсах, проанализировали пакет письменных заданий, прошли блиц-опрос по детским болезням и вопросам по истории педиатрии. Олимпиада была направлена на стимулирование у обучающихся учебно-познавательной деятельности, развитие клинического мышления и повышение интереса к будущей специальности. Они продемонстрировали теоретические знания, навыки&#8230;",
+    "text": "The final tests for 5th year students of the Pediatric faculty were held at the university's scientific and educational center. The Olympiad was organized by the Department of Pediatrics. The event brought together the best students who passed the preliminary selection. The participants were divided into three teams. They showed themselves in creative contests, analyzed a package of written assignments, and completed a blitz survey on childhood diseases and questions on the history of pediatrics. The Olympiad was aimed at stimulating students' educational and cognitive activities, developing clinical thinking and increasing interest in their future specialty. They demonstrated theoretical knowledge and skills…",
+    "status": "machine",
+    "at": "2026-12-15",
+    "html": true
+  },
   "1584dd658913": {
     "src": "<p><span style=\"font-family: Arial, sans-serif;\">В течение учебного года обучающиеся будут получать дополнительную финансовую поддержку — за успехи в учебе и исследовательской работе. Среди оснований для назначения — высокий уровень успеваемости, победы на олимпиадах, а также участие в научных проектах и авторство в научных публикациях. </span></p>\r\n<p><span style=\"font-family: Arial, sans-serif;\">В списках победителей конкурса на назначение стипендии Правительства Российской Федерации: <b>Елизавета Ваганова, Анастасия Власова, Никита Даньшин, Мария Дудкова, Карина Иркенова, Никита Ковзалов, Софья Кремлёва, Евгения Кухлевская, Валерия Малевинская, Анна Манаева, Вадим Мирошников, Михаил Поздняков, Яна Синеговец, Лада Тихонова, Сезим Узенова. </b></span></p>\r\n<p><span style=\"font-family: Arial, sans-serif;\">В списках победителей конкурса на назначение стипендии президента Российской Федерации: <b>Иван Васильев, Виктория Гопоненко, Мария Михайлова, Екатерина Пашенец, Александр Фатеев, Наталья Федосова. </b></span></p>",
     "text": "<p><span style=\"font-family: Arial, sans-serif;\">During the academic year, students will receive additional financial support for their academic and research achievements. Among the reasons for the appointment are a high level of academic performance, winning Olympiads, as well as participation in scientific projects and authorship in scientific publications.</span></p>\r\n<p><span style=\"font-family: Arial, sans-serif;\">The list of winners of the Russian Federation Government scholarship award includes: <b>Elizaveta Vaganova, Anastasia Vlasova, Nikita Danshin, Maria Dudkova, Karina Irkenova, Nikita Kovzalov, Sofia Kremleva, Evgenia Kukhlevskaya, Valeria Malevinskaya, Anna Manaeva, Vadim Miroshnikov, Mikhail Pozdnyakov, Yana Sinegovets, Lada Tikhonova, Sezim Uzenova.</b></span></p>\r\n<p><span style=\"font-family: Arial, sans-serif;\">The list of winners of the presidential scholarship award includes <b>Ivan Vasiliev, Victoria Goponenko, Maria Mikhailova, Ekaterina Pashenets, Alexander Fateev, Natalia Fedosova.</b></span></p>",
@@ -6303,6 +6310,12 @@
     "text": "Higher education - specialty, Medical and preventive medicine, doctor specializing in medical and preventive medicine",
     "status": "machine",
     "at": "2026-07-23"
+  },
+  "419c0889b851": {
+    "src": "Преподаватели ОрГМУ провели обучение для учителей химии Восточного Оренбуржья",
+    "text": "OrGMU teachers conducted training for chemistry teachers in the Eastern Orenburg region",
+    "status": "machine",
+    "at": "2026-12-15"
   },
   "41a4dcecdad2": {
     "src": "Ученые ОрГМУ принимают участие в Национальном конгрессе «Здоровые дети — будущее страны»",
@@ -10794,6 +10807,12 @@
     "status": "machine",
     "at": "2026-07-23"
   },
+  "72ce3a2c0be9": {
+    "src": "Студенты ОрГМУ обсудили современное направление в генетике",
+    "text": "OrGMU students discussed the current trend in genetics",
+    "status": "machine",
+    "at": "2026-12-15"
+  },
   "72fe52d45846": {
     "src": "Все должности",
     "text": "All positions",
@@ -12780,6 +12799,12 @@
     "status": "machine",
     "at": "2026-07-23"
   },
+  "87f95f3ffac6": {
+    "src": "С 5 по 11 декабря на базе Орского филиала Областного медицинского колледжа доценты кафедры фармацевтической химии университета повышали квалификацию педагогов по программе «Совершенствование методики подготовки…",
+    "text": "From December 5 to December 11, on the basis of the Orsk branch of the Regional Medical College, associate professors of the Department of Pharmaceutical Chemistry of the University upgraded the qualifications of teachers under the program \"Improving training methods…",
+    "status": "machine",
+    "at": "2026-12-15"
+  },
   "87fe9e360b0a": {
     "src": "Определение иммуноглобулинов класса G к антигенам Ureaplasma urealyticum в сыворотке крови (при единичной постановке)",
     "text": "Determination of class G immunoglobulins to Ureaplasma urealyticum antigens in blood serum (with a single diagnosis)",
@@ -13822,6 +13847,13 @@
     "at": "2026-11-26",
     "html": true
   },
+  "930fbcd28fad": {
+    "src": "<p><span style=\"font-family: Arial;\">С 5 по 11 декабря на базе Орского филиала Областного медицинского колледжа доценты кафедры фармацевтической химии университета повышали квалификацию педагогов по программе «Совершенствование методики подготовки школьников к итоговой аттестации по химии». Обучение проводили кандидаты биологических наук Наталия Шарапова и Наталья Винокурова. Слушателями программы стали учителя из Орска, Медногорска, Гая, Адамовки и других территорий Восточного Оренбуржья.</span></p>\r\n<p><span style=\"font-family: Arial;\">В ходе двухдневной интенсивной работы педагоги детально разобрали сложные задания ОГЭ и ЕГЭ по химии, вызывающие наибольшие затруднения у выпускников; обсудили актуальные методические подходы и критерии оценивания экзаменационных работ; обменялись практическим опытом подготовки школьников к </span><span style=\"font-family: Arial;\">государственной итоговой аттестации.</span></p>\r\n<p><span style=\"font-family: Arial;\">Очный формат позволил педагогам напрямую задать вопросы преподавателям медицинского вуза, разобрать типичные ошибки абитуриентов и получить полезные рекомендации для дальнейшей работы со старшеклассниками.</span></p>",
+    "text": "<p><span style=\"font-family: Arial;\">From December 5 to December 11, on the basis of the Orsk branch of the Regional Medical College, associate professors of the Department of Pharmaceutical Chemistry of the University upgraded the qualifications of teachers under the program \"Improving the methods of preparing schoolchildren for final certification in chemistry.\" The training was conducted by Candidates of Biological Sciences Natalia Sharapova and Natalia Vinokurova. The program was attended by teachers from Orsk, Mednogorsk, Guy, Adamovka and other territories of the Eastern Orenburg region.</span></p>\r\n<p><span style=\"font-family: Arial;\">During the two-day intensive work, the teachers analyzed in detail the complex tasks of the OGE and the Unified State Exam in chemistry, which cause the greatest difficulties for graduates; discussed current methodological approaches and criteria for evaluating exam papers; exchanged practical experience in preparing schoolchildren for</span><span style=\"font-family: Arial;\"> the state final certification.</span></p>\r\n<p><span style=\"font-family: Arial;\">The face-to-face format allowed teachers to directly ask questions to the teachers of the medical university, analyze the typical mistakes of applicants and get useful recommendations for further work with high school students.</span></p>",
+    "status": "machine",
+    "at": "2026-12-15",
+    "html": true
+  },
   "9316c60dc55d": {
     "src": "АНО ДПО \"Университет профессионального образования и развития\", \"Клиническая фармакогенетика с основами персонализированной медицины\" (144ч.), дата выдачи 24.12.2025",
     "text": "ANO DPO \"University of Professional Education and Development\", \"Clinical pharmacogenetics with the basics of personalized medicine\" (144h.), issue date 12/24/2025",
@@ -14113,6 +14145,13 @@
     "text": "OGPU, \"DPP \"Improving the professional activity of a medical university teacher in modern conditions\" (72 hours), certificate of PC 127050, issue date 12/23/2022",
     "status": "machine",
     "at": "2026-07-23"
+  },
+  "95a9200a52a6": {
+    "src": "В прошлую пятницу на кафедре биологии ОрГМУ прошел круглый стол для студентов факультета клинической психологии на тему «Эпигенетика и здоровый образ жизни: роль психологических стратегий в профилактике патологий». Организаторами мероприятия, которое проводится третий год подряд, выступили доценты кафедры биологии: кандидат медицинских наук Елена Кануникова, кандидат медицинских наук Галина Тихомирова, кандидат медицинских наук Гюзель Кольчугина и ассистент кафедры биологии Ольга Решетникова. Главной темой круглого стола стала молодая и стремительно развивающаяся область генетики - эпигенетика. В рамках&#8230;",
+    "text": "Last Friday, the Department of Biology of OrGMU hosted a round table for students of the Faculty of Clinical Psychology on the topic \"Epigenetics and a healthy lifestyle: the role of psychological strategies in the prevention of pathologies.\" The organizers of the event, which is being held for the third year in a row, were associate professors of the Department of Biology: Candidate of Medical Sciences Elena Kanunikova, Candidate of Medical Sciences Galina Tikhomirova, Candidate of Medical Sciences Guzel Kolchugina and Assistant Professor of Biology Olga Reshetnikova. The main topic of the round table was the young and rapidly developing field of genetics - epigenetics. Within the framework of…",
+    "status": "machine",
+    "at": "2026-12-15",
+    "html": true
   },
   "95b24ead32ff": {
     "src": "13 лет",
@@ -14596,6 +14635,12 @@
     "text": "The Olympiad consists of two stages — the first distance and the second face-to-face. The full-time stage takes place at the sites of the host universities.",
     "status": "machine",
     "at": "2026-07-22"
+  },
+  "9ab9411faa38": {
+    "src": "Провели IV предметную олимпиаду «Моя будущая профессия — педиатр»",
+    "text": "The IV subject Olympiad \"My future profession is a pediatrician\" was held",
+    "status": "machine",
+    "at": "2026-12-15"
   },
   "9abdf5609d93": {
     "src": "обновлён",
@@ -19756,6 +19801,12 @@
     "status": "machine",
     "at": "2026-07-23"
   },
+  "ceff3d80f2a0": {
+    "src": "Финальные испытания для студентов 5-го курса педиатрического факультета прошли на базе научно-образовательного центра университета. Организатором олимпиады выступила кафедры педиатрии. Мероприятие собрало лучших…",
+    "text": "The final tests for 5th year students of the Pediatric faculty were held at the university's scientific and educational center. The Olympiad was organized by the Department of Pediatrics. The event brought together the best…",
+    "status": "machine",
+    "at": "2026-12-15"
+  },
   "cf1561cb50f2": {
     "src": "глюкоза,",
     "text": "glucose,",
@@ -21663,6 +21714,12 @@
     "text": "Daily urine for testing for catecholamines, methanephrines, catecholamine metabolites, C-peptide, insulin, histamine, and a steroid profile can be stored at a temperature of 2-8 ° C for no more than 24 hours. With a longer shelf life, freeze. It can be stored frozen for up to 1 month. Frozen delivery. Do not defrost",
     "status": "machine",
     "at": "2026-07-22"
+  },
+  "e2fbbcfb20cb": {
+    "src": "В прошлую пятницу на кафедре биологии ОрГМУ прошел круглый стол для студентов факультета клинической психологии на тему «Эпигенетика и здоровый образ жизни: роль психологических стратегий в профилактике патологий»…",
+    "text": "Last Friday, the Department of Biology of OrGMU hosted a round table for students of the Faculty of Clinical Psychology on the topic \"Epigenetics and a healthy lifestyle: the role of psychological strategies in the prevention of pathologies\"…",
+    "status": "machine",
+    "at": "2026-12-15"
   },
   "e2ff3b0f19f1": {
     "src": "Вчера в третьем учебном корпусе ОрГМУ состоялась публичная лекция заведующего кафедрой патологической физиологии, доктора медицинских наук Бориса Фролова. Она была посвящена клеточной терапии и вошла в цикл публичных…",
