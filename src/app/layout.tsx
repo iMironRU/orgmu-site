@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter, Roboto_Condensed } from "next/font/google";
+import "./fonts.css";
 import "./globals.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { UntranslatedNotice } from "@/components/UntranslatedNotice";
@@ -18,20 +18,6 @@ import { RAIL_UI } from "@/lib/i18n/ui-defs";
 import { getPageSlugs } from "@/lib/content/pages";
 import { A11Y_INLINE_SCRIPT } from "@/lib/a11y";
 import { METRIKA_COUNTER_ID, METRIKA_INLINE_SCRIPT } from "@/lib/metrika";
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "700"],
-  display: "swap",
-});
-
-const robotoCondensed = Roboto_Condensed({
-  variable: "--font-rc",
-  subsets: ["latin", "cyrillic"],
-  weight: ["400", "500", "700"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   // Нужен для hreflang и canonical: без него Next не может собрать абсолютные
@@ -98,7 +84,7 @@ export default function RootLayout({
     <html
       lang="ru"
       suppressHydrationWarning
-      className={`${inter.variable} ${robotoCondensed.variable} h-full antialiased`}
+      className="h-full antialiased"
     >
       <body className="min-h-full flex items-stretch">
         {/* Раннее применение настроек доступности до гидрации — без мигания */}

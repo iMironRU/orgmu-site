@@ -35,7 +35,6 @@ const PARALLEL = 10;
 
 const ROOT = process.cwd();
 const LOCAL_DIR = path.join(ROOT, "out");
-const REMOTE_DIR = "public_html";
 const MANIFEST = ".deploy-manifest.json";
 
 const DRY = process.argv.includes("--dry");
@@ -109,6 +108,29 @@ function runLftpAsync(commands, tag) {
     });
   });
 }
+
+// Куда класть сайт на FTP. Обычно docroot — public_html прямо в корне
+// аккаунта. Но FTP-учётки Hestia (v-add-web-domain-ftp) живут в chroot-е
+// /srv/jail/<пользователь>, а каталог домена подключён к нему как
+// home/<пользователь>. Поэтому проверяем оба пути, а не угадываем: молча
+// залить сайт мимо docroot хуже, чем упасть с внятной ошибкой.
+function detectRemoteDir() {
+  const candidates = ["public_html", `home/${USER}/public_html`];
+  for (const dir of candidates) {
+    try {
+      runLftp([`cd ${q(dir)}`, "pwd"], "probe");
+      return dir;
+    } catch {
+      // пробуем следующий вариант
+    }
+  }
+  throw new Error(
+    `На FTP не найден docroot (проверено: ${candidates.join(", ")}). Проверьте FTP_USER и путь.`,
+  );
+}
+
+const REMOTE_DIR = detectRemoteDir();
+console.log(`FTP: docroot — ${REMOTE_DIR}`);
 
 // Раскладывает список по PARALLEL сессиям и ждёт все; падение любой — падение
 // всей выкладки (манифест тогда не пишется).
