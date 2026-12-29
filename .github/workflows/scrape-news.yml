@@ -112,7 +112,13 @@ jobs:
   # чтобы собрать русскую и переведённые версии одной сборкой.
   deploy:
     needs: [scrape, translate]
-    if: needs.scrape.outputs.changed == 'true'
+    # always() — чтобы падение перевода не держало новости в репозитории:
+    # когда translate валится (например, таймаут к Яндекс.Переводчику),
+    # следующее расписание видит «новых новостей нет» (changed=false) и деплой
+    # пропускает — новость висит неопубликованной до следующей. Сборка и
+    # выкладка от перевода не зависят: непереведённые строки покажутся
+    # по-русски, этим и занимается UntranslatedNotice.
+    if: always() && needs.scrape.result == 'success' && needs.scrape.outputs.changed == 'true'
     permissions:
       contents: read
       pages: write
