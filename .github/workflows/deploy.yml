@@ -35,6 +35,14 @@ jobs:
           # скрапером, свежий коммит с новостями сделан уже внутри прогона и
           # в github.sha его нет — собралось бы состояние до новостей.
           ref: main
+          # Полная история нужна generateBuildId (next.config.ts): он берёт
+          # последний коммит, менявший код, через git log. В мелком клоне
+          # (по умолчанию fetch-depth: 1) единственный коммит выглядит
+          # корневым и «меняет» всё, поэтому id сборки = sha каждого коммита.
+          # Коммит новостей менял id, все страницы ссылались на новые ассеты
+          # и каждая выкладка гнала на FTP весь сайт (26 тыс. файлов, 556 МБ,
+          # около часа).
+          fetch-depth: 0
 
       - name: Setup Node
         uses: actions/setup-node@v4
@@ -90,6 +98,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: main
+          fetch-depth: 0 # история нужна id сборки — см. job build
 
       - name: Setup Node
         uses: actions/setup-node@v4
