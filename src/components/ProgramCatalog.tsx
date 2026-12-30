@@ -6,12 +6,14 @@ import { LEVEL_CATS } from "@/lib/content/programs-types";
 import { ProgramTile } from "@/components/ProgramTile";
 import { FilterSelect } from "@/components/FilterSelect";
 
-// Годы приёма — контрол по макету; данные по годам набора в парсинге пока нет.
-const YEARS = ["2026", "2025"];
-
 export function ProgramCatalog({ programs }: { programs: Program[] }) {
+  // Годы набора — фактические, из учебных планов (PLX).
+  const years = useMemo(
+    () => [...new Set(programs.flatMap((p) => p.years ?? []))].sort((a, b) => b - a).map(String),
+    [programs],
+  );
   const [q, setQ] = useState("");
-  const [year, setYear] = useState(YEARS[0]);
+  const [year, setYear] = useState("all");
   const [level, setLevel] = useState("");
   const [form, setForm] = useState("");
   const [faculty, setFaculty] = useState("");
@@ -25,16 +27,20 @@ export function ProgramCatalog({ programs }: { programs: Program[] }) {
     const query = q.trim().toLowerCase();
     return programs.filter(
       (p) =>
+        (year === "all" || (p.years ?? []).includes(Number(year))) &&
         (!level || p.levelCat === level) &&
         (!form || p.form === form) &&
         (!faculty || p.faculty === faculty) &&
         (!basis || p.basis === basis || p.basis === "both") &&
-        (!query || p.name.toLowerCase().includes(query) || p.code.toLowerCase().includes(query)),
+        (!query ||
+          p.name.toLowerCase().includes(query) ||
+          p.code.toLowerCase().includes(query) ||
+          (p.variantTitle ?? "").toLowerCase().includes(query)),
     );
-  }, [programs, q, level, form, faculty, basis]);
+  }, [programs, q, year, level, form, faculty, basis]);
 
-  const isFiltered = !!q.trim() || !!level || !!form || !!faculty || !!basis;
-  const reset = () => { setQ(""); setLevel(""); setForm(""); setFaculty(""); setBasis(""); };
+  const isFiltered = !!q.trim() || year !== "all" || !!level || !!form || !!faculty || !!basis;
+  const reset = () => { setQ(""); setYear("all"); setLevel(""); setForm(""); setFaculty(""); setBasis(""); };
 
   const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
     <label className="flex-[1_1_160px] min-w-[150px] flex flex-col gap-[6px]">
@@ -61,7 +67,10 @@ export function ProgramCatalog({ programs }: { programs: Program[] }) {
               value={year}
               onChange={setYear}
               searchable={false}
-              options={YEARS.map((y) => ({ value: y, label: `Приём ${y}` }))}
+              options={[
+                { value: "all", label: "Все годы" },
+                ...years.map((y) => ({ value: y, label: `Приём ${y}` })),
+              ]}
             />
           </Field>
           <Field label="Уровень">
@@ -134,10 +143,9 @@ export function ProgramCatalog({ programs }: { programs: Program[] }) {
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8 6 3 12l5 6M16 6l5 6-5 6M13 4l-2 16" /></svg>
         </span>
         <div className="text-[15px] leading-[1.5] text-steel">
-          Внутри карточки программы — учебные планы, рабочие программы, практики,
-          трудоустройство. Факультет, основа, места приёма (КЦП), проходной балл и
-          год набора показаны как «—» и заполняются в
-          {" "}<code>content/programs/programs-extra.yml</code>.
+          Карточка = ОПОП с вариантом (форма, база 9/11 классов, ФИС, ДОТ, профиль),
+          годы набора — из учебных планов. Внутри — дисциплины по блокам с кафедрами,
+          семестрами и документами.
         </div>
       </div>
     </div>

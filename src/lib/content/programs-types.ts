@@ -2,10 +2,13 @@
 export type ProgramDoc = { label: string; href: string; fmt: string; date: string; size: string };
 
 export type Program = {
-  id: string; // slug кода (31-05-01)
+  id: string; // slug варианта (31-05-01, 31-05-01-fis, …)
   code: string; // 31.05.01
   name: string;
   profile: string;
+  variant?: string; // '', fis, dot, 9kl, 11kl, ozfo, ofo…
+  variantTitle?: string;
+  years?: number[]; // фактические годы набора из учебных планов (PLX)
   level: string; // исходный текст уровня
   levelCat: string; // категория для фильтра
   form: string;

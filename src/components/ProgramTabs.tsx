@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import type { CostRow, DocYear } from "@/lib/content/program-page-types";
+import type { PlanYearView } from "@/lib/content/plans-types";
+import { Link } from "@/components/Link";
 import { DocCards } from "@/components/sveden/DocCards";
 import type { DocItem } from "@/lib/sveden/documents";
 import { encodeFileHref, fileExt } from "@/lib/content/pages-types";
@@ -159,6 +161,105 @@ export function DocTabs({ docs }: { docs: DocYear[] }) {
     <div className="flex flex-col gap-4">
       <TabBar tabs={docs.map((d) => d.year)} active={year} onPick={setYear} />
       <DocCards docs={items} />
+    </div>
+  );
+}
+
+// Учебный план: вкладка на фактический год набора, внутри — дисциплины по блокам
+// с кафедрами (ссылки на структуру), з.е., часами и семестрами.
+export function PlanTabs({ plans }: { plans: PlanYearView[] }) {
+  const [year, setYear] = useState(String(plans[0]?.year ?? ""));
+  const cur = plans.find((p) => String(p.year) === year) ?? plans[0];
+
+  if (plans.length === 0 || !cur) {
+    return <p className="m-0 text-[17px] text-ink-3">Учебный план по этой программе не загружен.</p>;
+  }
+
+  return (
+    <div className="flex flex-col gap-4">
+      <TabBar
+        tabs={plans.map((p) => String(p.year))}
+        active={String(cur.year)}
+        onPick={setYear}
+      />
+      <div className="flex flex-wrap gap-2 text-[14px]">
+        {[
+          cur.form && `Форма: ${cur.form}`,
+          cur.qualification && `Квалификация: ${cur.qualification}`,
+          `Дисциплин: ${cur.subjectsCount}`,
+          `Кафедр: ${cur.departmentsCount}`,
+          cur.credits !== "—" && `З.е.: ${cur.credits}`,
+          cur.hours !== "—" && `Часов: ${cur.hours}`,
+        ]
+          .filter(Boolean)
+          .map((x) => (
+            <span
+              key={String(x)}
+              className="text-[14px] font-bold text-steel bg-bg-muted border border-[rgb(228,232,236)] rounded-full px-[13px] py-[5px]"
+            >
+              {x}
+            </span>
+          ))}
+      </div>
+
+      {cur.blocks.map((b) => (
+        <div key={b.code} className="flex flex-col gap-2">
+          <div className="font-bold text-[18px] text-brand">
+            {b.code} <span className="font-ui font-normal text-[16px] text-ink-2">· {b.name}</span>
+          </div>
+          <div className="overflow-x-auto border border-line rounded-xl">
+            <table className="w-full border-collapse text-[15px] leading-[1.4]">
+              <thead>
+                <tr className="bg-bg-muted">
+                  {["Код", "Дисциплина", "Кафедра", "З.е.", "Часы", "Семестры"].map((h) => (
+                    <th
+                      key={h}
+                      className="text-left px-[14px] py-[11px] font-bold text-brand border-b-2 border-sky-soft whitespace-nowrap"
+                    >
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {b.subjects.map((s, i) => (
+                  <tr key={`${s.code}-${i}`}>
+                    <td className="px-[14px] py-[10px] border-b border-line align-top text-ink-3 whitespace-nowrap">
+                      {s.code || "—"}
+                    </td>
+                    <td className="px-[14px] py-[10px] border-b border-line align-top text-ink">
+                      {s.name || "—"}
+                    </td>
+                    <td className="px-[14px] py-[10px] border-b border-line align-top text-steel">
+                      {s.deptLinks.length > 0 ? (
+                        <span className="flex flex-col gap-[2px]">
+                          {s.deptLinks.map((d) => (
+                            <Link key={d.id} href={`/struktura/${d.id}`} className="text-accent no-underline hover:underline">
+                              {d.name}
+                            </Link>
+                          ))}
+                        </span>
+                      ) : (
+                        s.deptText || "—"
+                      )}
+                    </td>
+                    <td className="px-[14px] py-[10px] border-b border-line align-top text-steel whitespace-nowrap">
+                      {s.credits}
+                    </td>
+                    <td className="px-[14px] py-[10px] border-b border-line align-top text-steel whitespace-nowrap">
+                      <div>{s.hours}</div>
+                      {s.detail && <div className="text-[12px] text-ink-3 mt-[2px]">{s.detail}</div>}
+                    </td>
+                    <td className="px-[14px] py-[10px] border-b border-line align-top text-steel">
+                      {s.semesters}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      ))}
     </div>
   );
 }

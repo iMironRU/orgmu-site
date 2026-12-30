@@ -4,6 +4,13 @@ import { levelColor, levelLabel } from "@/lib/content/programs-types";
 
 const DASH = "—";
 
+function yearsLabel(years: number[]): string {
+  if (years.length === 0) return "";
+  const s = [...years].sort((a, b) => a - b);
+  const contiguous = s.every((y, i) => i === 0 || y === s[i - 1] + 1);
+  return contiguous && s.length > 1 ? `${s[0]}–${s[s.length - 1]}` : s.join(", ");
+}
+
 // Горизонтальная плитка программы по макету ProgramTile.dc.html.
 export function ProgramTile({ p }: { p: Program }) {
   const accent = levelColor(p.levelCat);
@@ -33,14 +40,26 @@ export function ProgramTile({ p }: { p: Program }) {
             {p.term && <span className="text-[14px] text-ink-3">· {p.term}</span>}
           </div>
           <div className="font-bold text-[21px] leading-[1.15] text-brand">{p.name}</div>
+          {p.variantTitle && (
+            <div className="text-[15px] font-bold text-accent mt-[3px]">{p.variantTitle}</div>
+          )}
           <div className="text-[16px] text-steel mt-1">{p.faculty || p.profile || DASH}</div>
-          {p.form && (
-            <div className="flex items-center gap-2 mt-3 flex-wrap">
+          <div className="flex items-center gap-2 mt-3 flex-wrap">
+            {p.form && (
               <span className="text-[14px] font-bold text-steel bg-bg-muted border border-[rgb(228,232,236)] rounded-full px-[13px] py-[5px]">
                 {p.form}
               </span>
-            </div>
-          )}
+            )}
+            {(p.years?.length ?? 0) > 0 ? (
+              <span className="text-[14px] text-ink-3">
+                Годы набора: <b className="text-steel">{yearsLabel(p.years ?? [])}</b>
+              </span>
+            ) : (
+              <span className="text-[13px] text-ink-3 bg-bg-muted border border-dashed border-line-strong rounded-full px-[11px] py-[4px]">
+                Учебный план не загружен
+              </span>
+            )}
+          </div>
         </div>
 
         {/* Места приёма */}

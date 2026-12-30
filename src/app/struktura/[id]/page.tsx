@@ -17,6 +17,7 @@ import {
   avatarColor,
 } from "@/lib/content/structure";
 import { getPersonIdByFio } from "@/lib/content/persons";
+import { getDepartmentTeaching } from "@/lib/content/plans";
 import { makeDocItem } from "@/lib/sveden/documents";
 import { DocCards } from "@/components/sveden/DocCards";
 import { SectionToc } from "@/components/SectionToc";
@@ -92,6 +93,7 @@ export default async function DepartmentPage({
     id: getPersonIdByFio(fio),
   }));
   const children = getChildren(id);
+  const deptTeaching = getDepartmentTeaching(id);
   const hasHead = !!rawUnit.head.fio && rawUnit.head.fio !== "—";
   const headPersonId = hasHead ? getPersonIdByFio(rawUnit.head.fio) : undefined;
   const docItem = u.doc ? makeDocItem("divisionClauseDocLink", u.doc.text || S("Положение о подразделении"), u.doc.href) : null;
@@ -253,8 +255,43 @@ export default async function DepartmentPage({
                   <li key={i}>{t}</li>
                 ))}
               </ul>
-            ) : (
+            ) : deptTeaching.length === 0 ? (
               <Blank>{S("Сведения об учебной работе не заполнены.")}</Blank>
+            ) : null}
+            {deptTeaching.length > 0 && (
+              <div className="mt-4 flex flex-col gap-3">
+                <div className="font-bold text-[17px] text-ink-2">
+                  {S("Дисциплины учебных планов")}{" "}
+                  <span className="font-ui text-[13px] font-bold text-ink-3 bg-[rgb(240,243,246)] rounded-full px-[10px] py-[3px] align-middle">
+                    {deptTeaching.length} {S("программ")}
+                  </span>
+                </div>
+                {deptTeaching.map((g) => (
+                  <details key={g.id} className="bg-white border border-line rounded-[10px] overflow-hidden">
+                    <summary className="cursor-pointer list-none px-[18px] py-[13px] flex items-center gap-3 flex-wrap hover:bg-bg-muted">
+                      <span className="font-bold text-[17px] text-brand">
+                        {g.name} <span className="font-display text-[14px] text-ink-3">{g.code}</span>
+                      </span>
+                      <span className="ml-auto text-[13px] text-ink-3">
+                        {S("набор")}: {g.years.join(", ")} · {g.subjects.length} {S("дисциплин")}
+                      </span>
+                    </summary>
+                    <div className="px-[18px] pb-[15px] pt-1 border-t border-line flex flex-col gap-3">
+                      <Link href={`/programmy/${g.id}`} className="text-[15px] font-bold text-accent no-underline hover:underline">
+                        Открыть программу →
+                      </Link>
+                      <ul className="m-0 pl-[20px] list-disc flex flex-col gap-[5px] text-[15px] text-ink">
+                        {g.subjects.map((s) => (
+                          <li key={s.name}>
+                            {s.name}
+                            <span className="text-[13px] text-ink-3"> — {s.years.join(", ")}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  </details>
+                ))}
+              </div>
             )}
           </section>
 

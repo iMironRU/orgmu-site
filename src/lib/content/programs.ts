@@ -25,12 +25,46 @@ const isNumberingRow = (code: string, name: string) => /^\d+$/.test(code) || /^\
 
 let cache: { list: Program[]; byId: Map<string, Program> } | null = null;
 
+// Нормализация опечаток исходного sveden-парсинга.
+function fixText(s: string): string {
+  return s
+    .replace(/Очна-заочная/gi, "Очно-заочная")
+    .replace(/Медико\s*[–—-]\s*профилактическое/gi, "Медико-профилактическое")
+    .replace(/Среднее профессиональное образования/gi, "Среднее профессиональное образование")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 function build() {
   if (cache) return cache;
   const p = path.join(process.cwd(), "content", "sveden", "sveden.json");
   const d = JSON.parse(fs.readFileSync(p, "utf8")) as Raw;
   const edu = (d.education as Raw)?.groups as Raw;
   const vac = ((d.vacant as Raw)?.groups as Raw)?.vacant;
+  const eduAccred = arr<Raw>(edu?.eduAccred);
+
+  // Карта карточек и учебных планов (orgmu-up/разбор → scripts/programs/build-data.mjs)
+  const plansPath = path.join(process.cwd(), "content", "programs", "plans.json");
+  const plansData = (fs.existsSync(plansPath) ? JSON.parse(fs.readFileSync(plansPath, "utf8")) : {}) as {
+    cards?: Record<string, unknown>[];
+    plans?: Record<string, Record<string, unknown>>;
+  };
+  const cards = (plansData.cards ?? []) as {
+    id?: string;
+    code?: string;
+    name?: string;
+    profile?: string;
+    level?: string;
+    form?: string;
+    term?: string;
+    qualification?: string;
+    variant?: string;
+    variantTitle?: string;
+    planKey?: string | null;
+    svedenIndex?: number | null;
+    source?: string;
+  }[];
+  const plans = plansData.plans ?? {};
 
   const extraPath = path.join(process.cwd(), "content", "programs", "programs-extra.yml");
   const extra = fs.existsSync(extraPath)
@@ -55,10 +89,18 @@ function build() {
   }
 
   const list: Program[] = [];
-  for (const a of arr<Raw>(edu?.eduAccred)) {
-    const code = asText(a.eduCode);
-    const name = asText(a.eduName);
-    if (!code || !name || isNumberingRow(code, name)) continue;
+  for (const c of cards) {
+    const id = asText(c.id);
+    const code = asText(c.code);
+    if (!id || !code) continue;
+    const rawRow = c.svedenIndex != null ? eduAccred[Number(c.svedenIndex)] : undefined;
+
+    const name = fixText(asText(rawRow?.eduName) || asText(c.name));
+    if (!name) continue;
+    const profile = fixText(asText(rawRow?.eduProf) || asText(c.profile));
+    const level = fixText(asText(rawRow?.eduLevel) || asText(c.level));
+    const form = fixText(asText(rawRow?.eduForm) || asText(c.form));
+    const term = fixText(asText(rawRow?.learningTerm) || asText(c.term));
 
     const op = opByCode.get(code);
     const opDocs: ProgramDoc[] = [];
@@ -78,18 +120,28 @@ function build() {
     const gj = gjByCode.get(code);
     const v = vacByCode.get(code);
     const e = extra[slugCode(code)] ?? {};
+    const planKey = c.planKey || null;
+    const years = planKey
+      ? Object.keys(plans[planKey] ?? {})
+          .map(Number)
+          .filter((n) => Number.isFinite(n))
+          .sort((a, b) => b - a)
+      : [];
 
     list.push({
-      id: slugCode(code),
+      id,
       code,
       name,
-      profile: asText(a.eduProf),
-      level: asText(a.eduLevel),
-      levelCat: levelCat(asText(a.eduLevel)),
-      form: asText(a.eduForm),
-      term: asText(a.learningTerm),
-      disciplinesDoc: toDoc("Перечень дисциплин", a.eduPred) ?? undefined,
-      practicesDoc: toDoc("Практики", a.eduPrac) ?? undefined,
+      profile,
+      variant: asText(c.variant),
+      variantTitle: asText(c.variantTitle),
+      years,
+      level,
+      levelCat: levelCat(level),
+      form,
+      term,
+      disciplinesDoc: rawRow ? toDoc("Перечень дисциплин", rawRow.eduPred) ?? undefined : undefined,
+      practicesDoc: rawRow ? toDoc("Практики", rawRow.eduPrac) ?? undefined : undefined,
       opDocs,
       vacant: v
         ? {
@@ -113,7 +165,11 @@ function build() {
     });
   }
 
-  const byId = new Map(list.map((x) => [x.id, x]));
+  const byId = new Map<string, Program>();
+  for (const x of list) {
+    if (byId.has(x.id)) throw new Error(`Программа с id «${x.id}» встречается дважды — проверьте plans.json`);
+    byId.set(x.id, x);
+  }
   cache = { list, byId };
   return cache;
 }

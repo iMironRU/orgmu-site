@@ -4,11 +4,14 @@ import { notFound } from "next/navigation";
 import { getPrograms, getProgram } from "@/lib/content/programs";
 import { getProgramPage } from "@/lib/content/program-page";
 import { getPriem } from "@/lib/content/priem";
-import { buildDocSkeleton } from "@/lib/content/program-page-types";
+import { buildDocSkeleton, OP_DOC_SET } from "@/lib/content/program-page-types";
 import type { DocYear } from "@/lib/content/program-page-types";
 import { levelColor } from "@/lib/content/programs-types";
+import { getProgramPlans, deptIdsForName } from "@/lib/content/plans";
+import type { PlanYearView } from "@/lib/content/plans-types";
+import { getUnit } from "@/lib/content/structure";
 import { SectionToc } from "@/components/SectionToc";
-import { CostTabs, DocTabs } from "@/components/ProgramTabs";
+import { CostTabs, DocTabs, PlanTabs } from "@/components/ProgramTabs";
 import type { ProgramDoc } from "@/lib/content/programs-types";
 
 // Страница программы по макету ProgramPage.dc.html: шапка с плашками-фактами,
@@ -39,8 +42,19 @@ const SECTIONS = [
   { id: "gruppy", label: "Конкурсные группы" },
   { id: "chislennost", label: "Численность обучающихся" },
   { id: "vakantnye", label: "Вакантные места для приёма (перевода)" },
+  { id: "plan", label: "Учебный план" },
   { id: "dokumenty", label: "Учебные планы и документы" },
 ];
+
+function totalsText(t: { lecture: number; practice: number; lab: number; srs: number; control: number }): string {
+  const parts: string[] = [];
+  if (t.lecture) parts.push(`лек. ${t.lecture}`);
+  if (t.practice) parts.push(`пр. ${t.practice}`);
+  if (t.lab) parts.push(`лаб. ${t.lab}`);
+  if (t.srs) parts.push(`СРС ${t.srs}`);
+  if (t.control) parts.push(`контр. ${t.control}`);
+  return parts.join(" · ");
+}
 
 function H2({ id, children }: { id: string; children: React.ReactNode }) {
   return (
@@ -85,6 +99,33 @@ export default async function ProgramPage({ params }: { params: Promise<{ id: st
   if (!p) notFound();
   const d = getProgramPage(p.code);
 
+  // Учебный план: фактические годы набора из PLX, дисциплины по блокам.
+  const rawPlans = getProgramPlans(id);
+  const planYears = rawPlans.map((x) => x.year);
+  const planViews: PlanYearView[] = rawPlans.map((pl) => ({
+    year: pl.year,
+    form: pl.form,
+    qualification: pl.qualification,
+    credits: pl.credits != null ? String(pl.credits) : DASH,
+    hours: pl.hours != null ? String(pl.hours) : DASH,
+    subjectsCount: pl.subjectsCount,
+    departmentsCount: pl.departmentsCount,
+    blocks: pl.blocks.map((b) => ({
+      code: b.code,
+      name: b.name,
+      subjects: b.subjects.map((s) => ({
+        code: s.code,
+        name: s.name,
+        credits: s.credits != null ? String(s.credits) : DASH,
+        hours: s.hours != null ? String(s.hours) : DASH,
+        detail: totalsText(s.totals),
+        semesters: s.semesters.length > 0 ? s.semesters.map((x) => `${x.n} (${x.hours} ч)`).join(", ") : DASH,
+        deptLinks: deptIdsForName(s.department).map((uid) => ({ id: uid, name: getUnit(uid)?.name ?? uid })),
+        deptText: s.department,
+      })),
+    })),
+  }));
+
   // Плашки-факты: заполненные вручную, иначе — из парсинга.
   const facts =
     d.facts.length > 0
@@ -105,16 +146,41 @@ export default async function ProgramPage({ params }: { params: Promise<{ id: st
     .map((x) => ({ name: x.label, href: x.href, size: x.size, date: x.date }));
 
   // Документы по годам набора: заполненные вручную (<код>.yml) — как есть;
-  // иначе строим заготовку из срока обучения (term) и года приёмной кампании
-  // (priem.yml) — вкладка на каждую учащуюся когорту с прочерками, а нынешние
-  // документы уходят вкладкой «Архив» в конце (их предстоит разложить вручную).
+  // иначе вкладки — фактические годы набора из PLX (если планов нет — заготовка
+  // по сроку обучения). Файлы sveden с читаемым годом кладём в его вкладку,
+  // остальные — «Архив».
   const yearDocs: DocYear[] =
     d.docs.length > 0
       ? d.docs
-      : [
-          ...buildDocSkeleton(p.term, getPriem().year),
-          ...(archiveFiles.length ? [{ year: "Архив", files: archiveFiles }] : []),
-        ];
+      : (() => {
+          const base: DocYear[] = planYears.length
+            ? planYears.map((y) => ({
+                year: `${y}/${y + 1}`,
+                files: OP_DOC_SET.map((name) => ({ name, href: "" })),
+              }))
+            : buildDocSkeleton(p.term, getPriem().year);
+          const rest: typeof archiveFiles = [];
+          for (const f of archiveFiles) {
+            const m = `${f.name} ${f.href}`.match(/\b(20[12]\d)\b/);
+            const fy = m && planYears.includes(Number(m[1])) ? Number(m[1]) : null;
+            if (fy != null) {
+              const tab = base.find((t) => t.year === `${fy}/${fy + 1}`);
+              if (tab) {
+                const same = tab.files.find((x) => x.name === f.name);
+                if (same) {
+                  same.href = f.href;
+                  same.size = f.size;
+                  same.date = f.date;
+                } else {
+                  tab.files.push({ name: f.name, href: f.href, size: f.size, date: f.date });
+                }
+                continue;
+              }
+            }
+            rest.push(f);
+          }
+          return [...base, ...(rest.length ? [{ year: "Архив", files: rest }] : [])];
+        })();
 
   return (
     <>
@@ -140,6 +206,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ id: st
           <h1 className="m-0 mb-[6px] font-display font-bold text-[40px] leading-[1.1] max-[768px]:text-[28px]">
             {p.name}
           </h1>
+          {p.variantTitle && <div className="font-ui text-[17px] text-white/90 font-bold">{p.variantTitle}</div>}
           {p.faculty && <div className="font-ui text-[17px] text-white/85">{p.faculty}</div>}
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-3 mt-6 font-ui">
@@ -223,6 +290,11 @@ export default async function ProgramPage({ params }: { params: Promise<{ id: st
               head={["Курс", "Бюджет", "По договору"]}
               rows={d.vacant.length > 0 ? d.vacant.map((v) => [v.course, v.budget, v.paid]) : [[DASH, DASH, DASH]]}
             />
+          </section>
+
+          <section className="flex flex-col gap-4">
+            <H2 id="plan">Учебный план</H2>
+            <PlanTabs plans={planViews} />
           </section>
 
           <section className="flex flex-col gap-4">
