@@ -9,6 +9,7 @@ import type { DocYear } from "@/lib/content/program-page-types";
 import { levelColor } from "@/lib/content/programs-types";
 import { getProgramPlans, deptIdsForName } from "@/lib/content/plans";
 import type { PlanYearView } from "@/lib/content/plans-types";
+import { getDisciplineInfoMap } from "@/lib/content/discipline-info";
 import { getUnit } from "@/lib/content/structure";
 import { SectionToc } from "@/components/SectionToc";
 import { CostTabs, DocTabs, PlanTabs } from "@/components/ProgramTabs";
@@ -102,6 +103,12 @@ export default async function ProgramPage({ params }: { params: Promise<{ id: st
   // Учебный план: фактические годы набора из PLX, дисциплины по блокам.
   const rawPlans = getProgramPlans(id);
   const planYears = rawPlans.map((x) => x.year);
+  const subjectNames = [
+    ...new Set(
+      rawPlans.flatMap((pl) => pl.blocks.flatMap((b) => b.subjects.map((s) => s.name).filter(Boolean))),
+    ),
+  ];
+  const disciplineInfo = getDisciplineInfoMap(subjectNames);
   const planViews: PlanYearView[] = rawPlans.map((pl) => ({
     year: pl.year,
     form: pl.form,
@@ -294,7 +301,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ id: st
 
           <section className="flex flex-col gap-4">
             <H2 id="plan">Учебный план</H2>
-            <PlanTabs plans={planViews} />
+            <PlanTabs plans={planViews} info={disciplineInfo} />
           </section>
 
           <section className="flex flex-col gap-4">

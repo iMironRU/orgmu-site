@@ -63,3 +63,29 @@ export type PlanYearView = {
   departmentsCount: number;
   blocks: PlanBlockView[];
 };
+
+// Справочная карточка дисциплины из справочника РПД (medvuz-classifier, аналоги).
+export type DisciplineInfoView = {
+  name: string;
+  medvuzName: string;
+  section: string;
+  group: string;
+  rpdCount: number;
+  vuzCount: number;
+  hours: string | null;
+  topics: string[];
+  competencies: string[];
+};
+
+// Нормализация названия дисциплины — должна совпадать с build_discipline_info.py.
+export function normSubjectName(s: string): string {
+  return (s || "")
+    .toLowerCase()
+    .replace(/ё/g, "е")
+    .replace(/[«»"]/g, " ")
+    .replace(/\(.*?\)/g, " ")
+    .replace(/\bдисциплины по выбору.*/g, "")
+    .replace(/[^а-яa-z0-9]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}

@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import type { CostRow, DocYear } from "@/lib/content/program-page-types";
-import type { PlanYearView } from "@/lib/content/plans-types";
+import type { DisciplineInfoView, PlanYearView } from "@/lib/content/plans-types";
+import { normSubjectName } from "@/lib/content/plans-types";
 import { Link } from "@/components/Link";
 import { DocCards } from "@/components/sveden/DocCards";
 import type { DocItem } from "@/lib/sveden/documents";
@@ -167,8 +168,15 @@ export function DocTabs({ docs }: { docs: DocYear[] }) {
 
 // Учебный план: вкладка на фактический год набора, внутри — дисциплины по блокам
 // с кафедрами (ссылки на структуру), з.е., часами и семестрами.
-export function PlanTabs({ plans }: { plans: PlanYearView[] }) {
+export function PlanTabs({
+  plans,
+  info,
+}: {
+  plans: PlanYearView[];
+  info?: Record<string, DisciplineInfoView>;
+}) {
   const [year, setYear] = useState(String(plans[0]?.year ?? ""));
+  const [open, setOpen] = useState("");
   const cur = plans.find((p) => String(p.year) === year) ?? plans[0];
 
   if (plans.length === 0 || !cur) {
@@ -202,6 +210,13 @@ export function PlanTabs({ plans }: { plans: PlanYearView[] }) {
           ))}
       </div>
 
+      {info && Object.keys(info).length > 0 && (
+        <div className="text-[13px] text-ink-3">
+          Нажмите на название дисциплины с пометкой ⓘ — откроется справочная карточка из
+          справочника РПД (аналоги других медвузов, не официальная аннотация ОрГМУ).
+        </div>
+      )}
+
       {cur.blocks.map((b) => (
         <div key={b.code} className="flex flex-col gap-2">
           <div className="font-bold text-[18px] text-brand">
@@ -222,39 +237,91 @@ export function PlanTabs({ plans }: { plans: PlanYearView[] }) {
                 </tr>
               </thead>
               <tbody>
-                {b.subjects.map((s, i) => (
-                  <tr key={`${s.code}-${i}`}>
-                    <td className="px-[14px] py-[10px] border-b border-line align-top text-ink-3 whitespace-nowrap">
-                      {s.code || "—"}
-                    </td>
-                    <td className="px-[14px] py-[10px] border-b border-line align-top text-ink">
-                      {s.name || "—"}
-                    </td>
-                    <td className="px-[14px] py-[10px] border-b border-line align-top text-steel">
-                      {s.deptLinks.length > 0 ? (
-                        <span className="flex flex-col gap-[2px]">
-                          {s.deptLinks.map((d) => (
-                            <Link key={d.id} href={`/struktura/${d.id}`} className="text-accent no-underline hover:underline">
-                              {d.name}
-                            </Link>
-                          ))}
-                        </span>
-                      ) : (
-                        s.deptText || "—"
+                {b.subjects.map((s, i) => {
+                  const infoKey = normSubjectName(s.name);
+                  const dInfo = info?.[infoKey];
+                  const rowKey = `${cur.year}|${b.code}|${s.code}|${s.name}`;
+                  const isOpen = open === rowKey;
+                  return (
+                    <Fragment key={`${s.code}-${i}`}>
+                      <tr>
+                        <td className="px-[14px] py-[10px] border-b border-line align-top text-ink-3 whitespace-nowrap">
+                          {s.code || "—"}
+                        </td>
+                        <td className="px-[14px] py-[10px] border-b border-line align-top text-ink">
+                          {dInfo ? (
+                            <button
+                              type="button"
+                              onClick={() => setOpen(isOpen ? "" : rowKey)}
+                              aria-expanded={isOpen}
+                              className="text-left bg-none border-none p-0 cursor-pointer text-ink hover:text-accent"
+                              title="Справочная карточка из справочника РПД"
+                            >
+                              {s.name}
+                              <span className="ml-[5px] text-[13px] text-accent no-underline">ⓘ</span>
+                            </button>
+                          ) : (
+                            s.name || "—"
+                          )}
+                        </td>
+                        <td className="px-[14px] py-[10px] border-b border-line align-top text-steel">
+                          {s.deptLinks.length > 0 ? (
+                            <span className="flex flex-col gap-[2px]">
+                              {s.deptLinks.map((d) => (
+                                <Link key={d.id} href={`/struktura/${d.id}`} className="text-accent no-underline hover:underline">
+                                  {d.name}
+                                </Link>
+                              ))}
+                            </span>
+                          ) : (
+                            s.deptText || "—"
+                          )}
+                        </td>
+                        <td className="px-[14px] py-[10px] border-b border-line align-top text-steel whitespace-nowrap">
+                          {s.credits}
+                        </td>
+                        <td className="px-[14px] py-[10px] border-b border-line align-top text-steel whitespace-nowrap">
+                          <div>{s.hours}</div>
+                          {s.detail && <div className="text-[12px] text-ink-3 mt-[2px]">{s.detail}</div>}
+                        </td>
+                        <td className="px-[14px] py-[10px] border-b border-line align-top text-steel">
+                          {s.semesters}
+                        </td>
+                      </tr>
+                      {dInfo && isOpen && (
+                        <tr>
+                          <td colSpan={6} className="p-0 border-b border-line bg-bg-muted/60">
+                            <div className="px-[18px] py-[14px] flex flex-col gap-2 text-[14px] leading-[1.5] text-ink">
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <span className="font-bold text-brand">Справочно из РПД-аналогов</span>
+                                {dInfo.group && (
+                                  <span className="text-[12px] font-bold text-steel bg-white border border-line rounded-full px-[10px] py-[3px]">
+                                    {dInfo.group}
+                                  </span>
+                                )}
+                                <span className="text-[12px] text-ink-3">
+                                  РПД: {dInfo.rpdCount} · вузов: {dInfo.vuzCount}
+                                </span>
+                              </div>
+                              <div>
+                                <b>Ключевые темы:</b>{" "}
+                                {dInfo.topics.length ? dInfo.topics.join("; ") : "—"}
+                              </div>
+                              <div>
+                                <b>Компетенции в аналогах:</b>{" "}
+                                {dInfo.competencies.length ? dInfo.competencies.join(", ") : "—"}
+                              </div>
+                              <div className="text-[12px] text-ink-3">
+                                Не официальная аннотация ОрГМУ: собрано по точному совпадению названия
+                                дисциплины в справочнике РПД других медвузов (medvuz-classifier).
+                              </div>
+                            </div>
+                          </td>
+                        </tr>
                       )}
-                    </td>
-                    <td className="px-[14px] py-[10px] border-b border-line align-top text-steel whitespace-nowrap">
-                      {s.credits}
-                    </td>
-                    <td className="px-[14px] py-[10px] border-b border-line align-top text-steel whitespace-nowrap">
-                      <div>{s.hours}</div>
-                      {s.detail && <div className="text-[12px] text-ink-3 mt-[2px]">{s.detail}</div>}
-                    </td>
-                    <td className="px-[14px] py-[10px] border-b border-line align-top text-steel">
-                      {s.semesters}
-                    </td>
-                  </tr>
-                ))}
+                    </Fragment>
+                  );
+                })}
               </tbody>
             </table>
           </div>
