@@ -36,6 +36,9 @@ export default async function RpdPage({ params }: { params: Promise<{ slug: stri
             <span className="font-ui font-bold text-[13px] uppercase tracking-[0.04em] text-white rounded-md px-[10px] py-1 bg-[rgb(48,176,199)]">
               РПД · демо
             </span>
+            <span className="font-ui font-bold text-[12px] uppercase tracking-[0.04em] text-white/90 rounded-md px-[10px] py-1 border border-white/40">
+              {rpd.hasThematicPlan ? "тематический план" : "без тем"}
+            </span>
           </div>
           <h1 className="m-0 mb-[6px] font-display font-bold text-[40px] leading-[1.1] max-[768px]:text-[28px]">
             {rpd.name}

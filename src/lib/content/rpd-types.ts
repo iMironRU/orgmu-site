@@ -45,6 +45,8 @@ export type RpdDiscipline = {
   section: string;
   group: string;
   competencies: string[];
+  hasThematicPlan: boolean;
+  topicsCount: number;
   sections: RpdSection[];
   contexts: RpdContext[];
 };

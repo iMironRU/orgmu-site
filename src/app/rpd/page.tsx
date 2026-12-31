@@ -13,6 +13,7 @@ export default function RpdIndexPage() {
     name: r.name,
     group: r.group,
     section: r.section,
+    hasThematicPlan: r.hasThematicPlan,
   }));
 
   return (
@@ -30,7 +31,8 @@ export default function RpdIndexPage() {
             Рабочие программы дисциплин (демо)
           </h1>
           <div className="font-ui text-[17px] text-white/85">
-            {items.length} дисциплин с точным совпадением в справочнике РПД
+            {items.length} дисциплин с точным совпадением в справочнике РПД ·{" "}
+            {items.filter((x) => x.hasThematicPlan).length} с тематическим планом
           </div>
         </div>
       </div>
