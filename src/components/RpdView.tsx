@@ -536,7 +536,51 @@ export function RpdView({
       <section id="organization" className="bg-white border border-line rounded-2xl p-[20px] flex flex-col gap-3">
         <h2 className="m-0 font-display font-bold text-[24px] text-brand">Объём и организация обучения</h2>
         <WorkloadBar rows={termRows} showLab={showLab} />
-        <div className="overflow-x-auto border border-line rounded-xl">
+        <div className="md:hidden flex flex-col gap-2">
+          {termRows.map((t) => {
+            const rowTotal = sumTerm(t);
+            const lc = slots.lec.filter((s) => s.sem === t.n).length;
+            const pc = slots.prac.filter((s) => s.sem === t.n).length;
+            const bc = slots.lab.filter((s) => s.sem === t.n).length;
+            return (
+              <div key={t.n} className="border border-line rounded-xl px-[14px] py-[10px]">
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-bold text-[16px] text-brand">{t.n} семестр</span>
+                  <span className="font-bold text-[15px] text-brand">{rowTotal} ч</span>
+                </div>
+                <div className="mt-[6px] flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-steel">
+                  {t.lecture ? <span>Лекции: {t.lecture} ч</span> : null}
+                  {t.practice ? <span>Практика: {t.practice} ч</span> : null}
+                  {showLab && t.lab ? <span>Лаб.: {t.lab} ч</span> : null}
+                  {t.srs ? <span>СРС: {t.srs} ч</span> : null}
+                  {t.control ? <span>Контроль: {t.control} ч</span> : null}
+                </div>
+                <div className="mt-[4px] text-[12px] text-ink-3">
+                  Занятий: {lc} / {pc}{showLab ? ` / ${bc}` : ""}
+                </div>
+              </div>
+            );
+          })}
+          <div className="border border-line rounded-xl px-[14px] py-[10px] bg-bg-muted">
+            <div className="flex items-baseline justify-between gap-2">
+              <span className="font-bold text-[16px] text-brand">Итого</span>
+              <span className="font-bold text-[15px] text-brand">
+                {termRows.reduce((a, t) => a + sumTerm(t), 0)} ч
+              </span>
+            </div>
+            <div className="mt-[6px] flex flex-wrap gap-x-3 gap-y-1 text-[13px] text-steel">
+              <span>Лекции: {termRows.reduce((a, t) => a + (Number(t.lecture) || 0), 0)} ч</span>
+              <span>Практика: {termRows.reduce((a, t) => a + (Number(t.practice) || 0), 0)} ч</span>
+              {showLab && <span>Лаб.: {termRows.reduce((a, t) => a + (Number(t.lab) || 0), 0)} ч</span>}
+              <span>СРС: {termRows.reduce((a, t) => a + (Number(t.srs) || 0), 0)} ч</span>
+              <span>Контроль: {termRows.reduce((a, t) => a + (Number(t.control) || 0), 0)} ч</span>
+            </div>
+            <div className="mt-[4px] text-[12px] text-ink-3">
+              Занятий: {slots.lec.length} / {slots.prac.length}{showLab ? ` / ${slots.lab.length}` : ""}
+            </div>
+          </div>
+        </div>
+        <div className="hidden md:block overflow-x-auto border border-line rounded-xl">
           <table className="w-full border-collapse text-[15px] leading-[1.4]">
             <thead>
               <tr className="bg-bg-muted">
@@ -643,7 +687,39 @@ export function RpdView({
                         {sec.topics.length} {plural(sec.topics.length, "тема", "темы", "тем")} · {sec.total} ч ауд.
                       </div>
                     </div>
-                    <div className="overflow-x-auto">
+                    <div className="md:hidden">
+                      {sec.topics.map((t) => (
+                        <div key={t.num} className="px-[14px] py-[11px] border-b border-line last:border-b-0">
+                          <div className="flex gap-[10px]">
+                            <div className="shrink-0 w-[38px] text-[13px] font-bold text-ink-3">{t.num}</div>
+                            <div className="min-w-0 flex-1">
+                              <div className="text-[15px] leading-[1.4] text-ink">{t.title}</div>
+                              <div className="mt-[5px] flex flex-wrap gap-x-[12px] gap-y-[3px] text-[13px] text-steel">
+                                {t.lec.length > 0 && (
+                                  <span>
+                                    Лекции: <b>{lessonRange(t.lec, "Л")}</b> · {sumSlots(t.lec)} ч
+                                  </span>
+                                )}
+                                {t.prac.length > 0 && (
+                                  <span>
+                                    Практика: <b>{lessonRange(t.prac, "П")}</b> · {sumSlots(t.prac)} ч
+                                  </span>
+                                )}
+                                {showLab && t.lab.length > 0 && (
+                                  <span>
+                                    Лаб.: <b>{lessonRange(t.lab, "Лб")}</b> · {sumSlots(t.lab)} ч
+                                  </span>
+                                )}
+                                <span className="text-ink-3">
+                                  {t.total > 0 ? `Ауд.: ${t.total} ч` : "—"}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="hidden md:block overflow-x-auto">
                       <table className="w-full border-collapse text-[15px] leading-[1.4]">
                         <thead>
                           <tr className="bg-[#fbfcfd]">
