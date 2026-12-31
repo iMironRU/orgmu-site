@@ -13,7 +13,9 @@ export default function RpdIndexPage() {
     name: r.name,
     group: r.group,
     section: r.section,
+    kind: r.kind,
     hasThematicPlan: r.hasThematicPlan,
+    topicsCount: r.topicsCount,
   }));
 
   return (

@@ -39,14 +39,28 @@ export type RpdContext = {
 
 export type RpdSection = { name: string; topics: string[] };
 
+export type RpdKind = "discipline" | "practice" | "gia" | "elective";
+
+export type RpdTopicsSource = {
+  type: "analog" | "none";
+  vuz?: string;
+  year?: string | number;
+  sourcesCount?: number;
+};
+
 export type RpdDiscipline = {
   slug: string;
   name: string;
   section: string;
   group: string;
+  kind: RpdKind;
   competencies: string[];
   hasThematicPlan: boolean;
+  noTopicsReason?: "practice" | "gia" | "no_analog" | null;
   topicsCount: number;
+  sectionsCount: number;
+  defaultContextKey?: string;
+  topicsSource?: RpdTopicsSource;
   sections: RpdSection[];
   contexts: RpdContext[];
 };
