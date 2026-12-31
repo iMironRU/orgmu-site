@@ -171,9 +171,11 @@ export function DocTabs({ docs }: { docs: DocYear[] }) {
 export function PlanTabs({
   plans,
   info,
+  programId,
 }: {
   plans: PlanYearView[];
   info?: Record<string, DisciplineInfoView>;
+  programId: string;
 }) {
   const [year, setYear] = useState(String(plans[0]?.year ?? ""));
   const [open, setOpen] = useState("");
@@ -299,9 +301,6 @@ export function PlanTabs({
                                     {dInfo.group}
                                   </span>
                                 )}
-                                <span className="text-[12px] text-ink-3">
-                                  РПД: {dInfo.rpdCount} · вузов: {dInfo.vuzCount}
-                                </span>
                               </div>
                               <div>
                                 <b>Ключевые темы:</b>{" "}
@@ -310,6 +309,14 @@ export function PlanTabs({
                               <div>
                                 <b>Компетенции в аналогах:</b>{" "}
                                 {dInfo.competencies.length ? dInfo.competencies.join(", ") : "—"}
+                              </div>
+                              <div>
+                                <Link
+                                  href={`/rpd/${dInfo.slug}?ctx=${encodeURIComponent(`${programId}|${cur.year}`)}`}
+                                  className="text-[14px] font-bold text-accent no-underline hover:underline"
+                                >
+                                  Открыть РПД (демо) с занятиями →
+                                </Link>
                               </div>
                               <div className="text-[12px] text-ink-3">
                                 Не официальная аннотация ОрГМУ: собрано по точному совпадению названия

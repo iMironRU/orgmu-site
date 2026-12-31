@@ -66,6 +66,7 @@ export type PlanYearView = {
 
 // Справочная карточка дисциплины из справочника РПД (medvuz-classifier, аналоги).
 export type DisciplineInfoView = {
+  slug: string;
   name: string;
   medvuzName: string;
   section: string;

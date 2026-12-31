@@ -301,7 +301,7 @@ export default async function ProgramPage({ params }: { params: Promise<{ id: st
 
           <section className="flex flex-col gap-4">
             <H2 id="plan">Учебный план</H2>
-            <PlanTabs plans={planViews} info={disciplineInfo} />
+            <PlanTabs plans={planViews} info={disciplineInfo} programId={id} />
           </section>
 
           <section className="flex flex-col gap-4">
